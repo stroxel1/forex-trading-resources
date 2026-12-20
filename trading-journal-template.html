@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Journal Template — Stephen Troxel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f6f8fa;
+            color: #1f2328;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { color: #1f2328; font-size: 1.8rem; margin-bottom: 0.3rem; }
+        .subtitle { color: #656d76; font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .instructions {
+            background: #ddf4ff;
+            border: 1px solid #54aeff;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .instructions strong { color: #0969da; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+            background: #fff;
+            font-size: 0.85rem;
+        }
+        th, td {
+            border: 1px solid #d0d7de;
+            padding: 0.5rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background: #f6f8fa;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #1f2328;
+        }
+        th .desc { display: block; font-weight: 400; color: #656d76; font-size: 0.75rem; margin-top: 2px; }
+        .section-header {
+            background: #1f2328;
+            color: #fff;
+            padding: 0.75rem 1rem;
+            border-radius: 6px 6px 0 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 2rem;
+        }
+        .tag-section { margin-bottom: 1.5rem; }
+        .tag-section h3 { font-size: 1rem; margin-bottom: 0.5rem; color: #1f2328; }
+        .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .tag {
+            background: #eaeef2;
+            border: 1px solid #d0d7de;
+            border-radius: 4px;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+        }
+        .review-section {
+            background: #fff;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .review-section h3 { margin-bottom: 0.5rem; }
+        .review-section label { display: block; font-weight: 600; margin: 0.5rem 0 0.2rem; font-size: 0.9rem; }
+        .review-section input, .review-section textarea {
+            width: 100%;
+            padding: 0.4rem;
+            border: 1px solid #d0d7de;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        .review-section textarea { min-height: 80px; resize: vertical; }
+        .row2 { display: flex; gap: 1rem; }
+        .row2 > div { flex: 1; }
+        @media print {
+            body { background: #fff; padding: 0.5in; font-size: 9pt; }
+            .instructions, button { display: none; }
+            table { font-size: 8pt; }
+            th .desc { display: none; }
+        }
+        button {
+            background: #238636;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        button:hover { background: #2ea043; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Trading Journal Template</h1>
+    <p class="subtitle">From <em>The Small Account Forex Income Blueprint</em> by Stephen Troxel · Chapter 12</p>
+
+    <div class="instructions">
+        <strong>How to use this template:</strong> You can print this page and fill it in by hand, or copy the table into Excel or Google Sheets for digital tracking. To copy to a spreadsheet: select the entire table, copy (Ctrl+C), open a new spreadsheet, select cell A1, and paste (Ctrl+V).
+    </div>
+
+    <button onclick="window.print()">🖨️ Print This Page</button>
+
+    <div class="section-header">Trade Log</div>
+    <table id="trade-log">
+        <thead>
+            <tr>
+                <th>Trade #</th>
+                <th>Date / Day</th>
+                <th>Pair</th>
+                <th>Direction <span class="desc">Long / Short</span></th>
+                <th>Strategy <span class="desc">Pullback, S/R, Breakout, etc.</span></th>
+                <th>Entry Price</th>
+                <th>Stop Loss</th>
+                <th>Exit Price</th>
+                <th>Stop (pips)</th>
+                <th>Pip Value</th>
+                <th>Lot Size</th>
+                <th>Account Size</th>
+                <th>Risk %</th>
+                <th>$ Risked</th>
+                <th>R:R</th>
+                <th>Pips Won/Lost</th>
+                <th>$ P/L</th>
+                <th>R-Multiple</th>
+                <th>Tags <span class="desc">See tag guide below</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>2026-03-04 / Wed</td><td>EUR/USD</td><td>Long</td><td>Pullback</td><td>1.0850</td><td>1.0790</td><td>1.0950</td><td>60</td><td>$10</td><td>0.03</td><td>$3,000</td><td>1%</td><td>$30</td><td>1.7:1</td><td>+100</td><td>+$30</td><td>+1.7R</td><td>Trending, Calm, A+</td></tr>
+            <tr><td>2</td><td>2026-03-06 / Fri</td><td>GBP/USD</td><td>Long</td><td>S/R Bounce</td><td>1.2650</td><td>1.2590</td><td>1.2590</td><td>60</td><td>$10</td><td>0.03</td><td>$3,000</td><td>1%</td><td>$30</td><td>1.0:1</td><td>-60</td><td>-$30</td><td>-1.0R</td><td>Ranging, Calm, A</td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+    </table>
+
+    <div class="section-header">Trade Tag Reference Guide</div>
+    <div class="tag-section">
+        <h3>Market Condition Tags</h3>
+        <div class="tags">
+            <span class="tag">Trending</span>
+            <span class="tag">Ranging</span>
+            <span class="tag">High Volatility</span>
+            <span class="tag">Low Volatility</span>
+            <span class="tag">Risk-On</span>
+            <span class="tag">Risk-Off</span>
+        </div>
+    </div>
+    <div class="tag-section">
+        <h3>Execution Tags</h3>
+        <div class="tags">
+            <span class="tag">Planned Entry</span>
+            <span class="tag">Late Entry (Chased)</span>
+            <span class="tag">Stop at Planned Level</span>
+            <span class="tag">Stop Moved</span>
+            <span class="tag">Exit at Target</span>
+            <span class="tag">Exit Early (Manual)</span>
+            <span class="tag">Exit at Stop</span>
+        </div>
+    </div>
+    <div class="tag-section">
+        <h3>Emotional Tags</h3>
+        <div class="tags">
+            <span class="tag">Calm &amp; Disciplined</span>
+            <span class="tag">Anxious</span>
+            <span class="tag">Bored (Forced)</span>
+            <span class="tag">Overconfident</span>
+            <span class="tag">Revenge</span>
+        </div>
+    </div>
+    <div class="tag-section">
+        <h3>Setup Quality Tags</h3>
+        <div class="tags">
+            <span class="tag">A+ (Highest)</span>
+            <span class="tag">A (Good)</span>
+            <span class="tag">B (Marginal — avoid)</span>
+        </div>
+    </div>
+
+    <div class="section-header">Monthly Review</div>
+    <div class="review-section">
+        <h3>Month: _______________</h3>
+        <div class="row2">
+            <div><label>Trades Taken</label><input type="text"></div>
+            <div><label>Win Rate (%)</label><input type="text"></div>
+        </div>
+        <div class="row2">
+            <div><label>Average Win (R)</label><input type="text"></div>
+            <div><label>Average Loss (R)</label><input type="text"></div>
+        </div>
+        <div class="row2">
+            <div><label>Expectancy (R/trade)</label><input type="text"></div>
+            <div><label>Monthly Return (%)</label><input type="text"></div>
+        </div>
+        <div class="row2">
+            <div><label>Profit Factor</label><input type="text"></div>
+            <div><label>Max Drawdown (%)</label><input type="text"></div>
+        </div>
+        <div class="row2">
+            <div><label>Rule Violations</label><input type="text"></div>
+            <div><label>Best Strategy This Month</label><input type="text"></div>
+        </div>
+        <label>What worked well?</label>
+        <textarea></textarea>
+        <label>What needs improvement?</label>
+        <textarea></textarea>
+        <label>Action items for next month</label>
+        <textarea></textarea>
+    </div>
+
+    <p style="text-align:center; color:#656d76; margin-top:2rem; font-size:0.85rem;">
+        © 2026 Stephen Troxel · <em>The Small Account Forex Income Blueprint</em>
+    </p>
+</div>
+</body>
+</html>

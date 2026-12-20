@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Policy Template — Stephen Troxel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f6f8fa;
+            color: #1f2328;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 700px; margin: 0 auto; }
+        h1 { font-size: 1.6rem; text-align: center; margin-bottom: 0.3rem; }
+        .subtitle { text-align: center; color: #656d76; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .policy {
+            background: #fff;
+            border: 2px solid #1f2328;
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+        }
+        .policy h2 { font-size: 1.1rem; margin-bottom: 1rem; color: #1f2328; }
+        .policy h3 { font-size: 0.95rem; margin: 1.2rem 0 0.4rem; color: #0969da; text-transform: uppercase; letter-spacing: 0.5px; }
+        .policy p { margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .policy .rule { margin: 0.3rem 0; font-size: 0.9rem; padding-left: 1.5rem; }
+        .policy .rule::before { content: "☐"; position: absolute; margin-left: -1.5rem; }
+        .fill { display: inline-block; border-bottom: 1px solid #d0d7de; min-width: 100px; }
+        .signature-block {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #1f2328;
+        }
+        .signature-block p { margin: 0.5rem 0; }
+        button {
+            background: #238636;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0 auto 1rem;
+            display: block;
+        }
+        @media print {
+            body { background: #fff; padding: 0.3in; }
+            button { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>My Trading Risk Policy</h1>
+    <p class="subtitle">From <em>The Small Account Forex Income Blueprint</em> by Stephen Troxel · Appendix C</p>
+
+    <button onclick="window.print()">🖨️ Print This Page</button>
+
+    <div class="policy">
+        <h2>Contract With Myself</h2>
+        <p>I, <span class="fill" style="min-width:250px;"></span>, hereby commit to the following risk management rules as the foundation of my trading business. These rules are non-negotiable. Violating them is violating my own commitment to becoming a consistently profitable trader.</p>
+
+        <h3>Position Sizing</h3>
+        <div class="rule">I will risk no more than <span class="fill" style="min-width:50px;"></span>% of my account on any single trade.</div>
+        <div class="rule">My maximum dollar risk per trade: $<span class="fill" style="min-width:80px;"></span></div>
+        <div class="rule">I will calculate position size BEFORE entering every trade.</div>
+        <div class="rule">I will always round DOWN to the nearest 0.01 lot.</div>
+
+        <h3>Stop Loss</h3>
+        <div class="rule">I will NEVER enter a trade without a stop loss order.</div>
+        <div class="rule">I will NEVER move my stop loss away from the entry price.</div>
+        <div class="rule">I will only move my stop loss in the direction of profit (trailing).</div>
+
+        <h3>Daily Limits</h3>
+        <div class="rule">Maximum daily loss: <span class="fill" style="min-width:50px;"></span>% ($<span class="fill" style="min-width:60px;"></span>)</div>
+        <div class="rule">After hitting daily loss limit, I will close the platform and stop trading for the day.</div>
+        <div class="rule">Maximum trades per day: <span class="fill" style="min-width:40px;"></span></div>
+
+        <h3>Weekly Limits</h3>
+        <div class="rule">Maximum weekly loss: <span class="fill" style="min-width:50px;"></span>% ($<span class="fill" style="min-width:60px;"></span>)</div>
+        <div class="rule">After hitting weekly loss limit, I will stop trading and review my journal.</div>
+
+        <h3>Drawdown Protocol</h3>
+        <div class="rule">Maximum account drawdown: <span class="fill" style="min-width:50px;"></span>%</div>
+        <div class="rule">If drawdown reaches <span class="fill" style="min-width:50px;"></span>%, I will reduce position size by 50%.</div>
+        <div class="rule">If drawdown reaches maximum, I will stop trading entirely and reassess my strategy.</div>
+
+        <h3>News & Events</h3>
+        <div class="rule">I will NOT hold positions through Tier 1 news events (NFP, FOMC, CPI, ECB, BOJ).</div>
+        <div class="rule">I will check the economic calendar every morning before trading.</div>
+        <div class="rule">I will NOT hold positions over the weekend unless they are in profit with a guaranteed stop.</div>
+
+        <h3>Prohibited Behaviors</h3>
+        <div class="rule">I will NEVER average down on a losing position.</div>
+        <div class="rule">I will NEVER take a revenge trade within 4 hours of a loss.</div>
+        <div class="rule">I will NEVER trade a B-quality setup. Only A and A+.</div>
+        <div class="rule">I will NEVER increase my risk percentage after a winning streak.</div>
+
+        <h3>Journaling</h3>
+        <div class="rule">I will journal EVERY trade — no exceptions.</div>
+        <div class="rule">I will conduct a monthly review on the first Saturday of each month.</div>
+        <div class="rule">I will tag every trade with market condition, execution, and emotional tags.</div>
+
+        <div class="signature-block">
+            <p>Signed: <span class="fill" style="min-width:250px;"></span></p>
+            <p>Date: <span class="fill" style="min-width:200px;"></span></p>
+            <p style="margin-top:1rem; font-size:0.85rem; color:#656d76;">This contract is between me and myself. No one else enforces it. The market will test my commitment to these rules. My success as a trader depends entirely on my ability to honor them.</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

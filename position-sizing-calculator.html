@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Position Sizing Calculator — Stephen Troxel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f6f8fa;
+            color: #1f2328;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 600px; margin: 0 auto; }
+        h1 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+        .subtitle { color: #656d76; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .calculator {
+            background: #fff;
+            border: 1px solid #d0d7de;
+            border-radius: 8px;
+            padding: 2rem;
+        }
+        .field { margin-bottom: 1.2rem; }
+        .field label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+        .field input, .field select {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        .field input:focus { border-color: #0969da; outline: none; box-shadow: 0 0 0 3px rgba(9,105,218,0.2); }
+        .field .hint { font-size: 0.8rem; color: #656d76; margin-top: 0.2rem; }
+        .result {
+            background: #ddf4ff;
+            border: 1px solid #54aeff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+        .result .lot-size {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0969da;
+        }
+        .result .label { font-size: 0.85rem; color: #656d76; text-transform: uppercase; letter-spacing: 0.5px; }
+        .result .details { margin-top: 1rem; font-size: 0.9rem; color: #1f2328; }
+        .result .details div { margin: 0.3rem 0; }
+        .formula {
+            background: #f6f8fa;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #656d76;
+        }
+        .formula code { font-family: 'SF Mono', monospace; background: #eaeef2; padding: 0.1rem 0.3rem; border-radius: 3px; }
+        button {
+            background: #238636;
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        button:hover { background: #2ea043; }
+        .warning { color: #cf222e; font-size: 0.85rem; margin-top: 1rem; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Position Sizing Calculator</h1>
+    <p class="subtitle">From <em>The Small Account Forex Income Blueprint</em> by Stephen Troxel · Chapter 2</p>
+
+    <div class="calculator">
+        <div class="field">
+            <label>Account Size ($)</label>
+            <input type="number" id="account" value="2000" min="100" step="100">
+            <div class="hint">Your current account balance</div>
+        </div>
+        <div class="field">
+            <label>Risk Per Trade (%)</label>
+            <input type="number" id="risk" value="1" min="0.1" max="5" step="0.1">
+            <div class="hint">Recommended: 1%. Never exceed 2%.</div>
+        </div>
+        <div class="field">
+            <label>Stop Loss Distance (pips)</label>
+            <input type="number" id="stopPips" value="50" min="1" step="1">
+            <div class="hint">How many pips from entry to your stop loss</div>
+        </div>
+        <div class="field">
+            <label>Pip Value ($ per pip per standard lot)</label>
+            <select id="pipValue">
+                <option value="10">USD pairs (EUR/USD, GBP/USD, etc.) — $10</option>
+                <option value="9.09">USD/JPY — ~$9.09</option>
+                <option value="8.47">EUR/GBP — ~$8.47</option>
+                <option value="6.67">USD/CHF — ~$6.67</option>
+                <option value="10">Other — $10 (estimate)</option>
+            </select>
+            <div class="hint">Pip value varies by pair. Check your broker's specs.</div>
+        </div>
+        <button onclick="calculate()">Calculate Position Size</button>
+
+        <div id="result" class="result" style="display:none;">
+            <div class="label">Recommended Lot Size</div>
+            <div class="lot-size" id="lotSize">0.03</div>
+            <div class="details" id="details"></div>
+        </div>
+
+        <div class="formula">
+            <strong>Formula:</strong> Lot Size = (Account × Risk%) ÷ (Stop Pips × Pip Value)<br>
+            <em>Always round DOWN to the nearest 0.01 lot.</em>
+        </div>
+        <div class="warning">⚠️ This calculator is for educational purposes. Always verify with your broker's position sizing tool before entering a trade.</div>
+    </div>
+</div>
+
+<script>
+function calculate() {
+    const account = parseFloat(document.getElementById('account').value);
+    const risk = parseFloat(document.getElementById('risk').value);
+    const stopPips = parseFloat(document.getElementById('stopPips').value);
+    const pipValue = parseFloat(document.getElementById('pipValue').value);
+
+    const riskAmount = account * (risk / 100);
+    const rawLotSize = riskAmount / (stopPips * pipValue);
+    const lotSize = Math.floor(rawLotSize * 100) / 100;
+
+    if (lotSize <= 0) {
+        document.getElementById('result').style.display = 'block';
+        document.getElementById('lotSize').innerHTML = '<span style="color:#cf222e;font-size:1.5rem;">Too small — use 0.01 (micro lot)</span>';
+        document.getElementById('details').innerHTML = `<div>Raw calculation: ${rawLotSize.toFixed(4)} lots</div><div>Risk amount: $${riskAmount.toFixed(2)}</div><div>Minimum tradeable: 0.01 lots (micro)</div>`;
+        return;
+    }
+
+    const positionValue = lotSize * 100000;
+    const effectiveLeverage = (positionValue / account).toFixed(1);
+    const marginRequired = (positionValue * 0.02).toFixed(2);
+
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('lotSize').textContent = lotSize.toFixed(2) + ' lots';
+    document.getElementById('details').innerHTML = `
+        <div>Dollar risk: <strong>$${riskAmount.toFixed(2)}</strong></div>
+        <div>Position value: $${positionValue.toLocaleString()}</div>
+        <div>Effective leverage: ${effectiveLeverage}:1</div>
+        <div>Margin required (2%): $${marginRequired}</div>
+        <div>Loss if stop hit: $${(lotSize * stopPips * pipValue).toFixed(2)}</div>
+    `;
+}
+</script>
+</body>
+</html>

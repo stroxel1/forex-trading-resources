@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Page Trading Plan Template — Stephen Troxel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f6f8fa;
+            color: #1f2328;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { font-size: 1.6rem; text-align: center; margin-bottom: 0.3rem; }
+        .subtitle { text-align: center; color: #656d76; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .plan {
+            background: #fff;
+            border: 2px solid #1f2328;
+            border-radius: 8px;
+            padding: 2rem;
+        }
+        .plan-section {
+            margin-bottom: 1.2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #d0d7de;
+        }
+        .plan-section:last-child { border-bottom: none; margin-bottom: 0; }
+        .plan-section h2 {
+            font-size: 1rem;
+            color: #0969da;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .plan-section .line {
+            border-bottom: 1px solid #d0d7de;
+            min-height: 1.5rem;
+            margin: 0.3rem 0;
+            display: block;
+        }
+        .plan-section .fill {
+            display: inline-block;
+            min-width: 200px;
+            border-bottom: 1px dotted #656d76;
+            min-height: 1.2rem;
+        }
+        .plan-section p { font-size: 0.85rem; color: #656d76; margin-bottom: 0.3rem; }
+        .plan-section ul { font-size: 0.85rem; padding-left: 1.5rem; color: #656d76; }
+        .signature {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+        .signature div { border-top: 1px solid #1f2328; padding-top: 0.3rem; width: 45%; text-align: center; }
+        button {
+            background: #238636;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0 auto 1rem;
+            display: block;
+        }
+        @media print {
+            body { background: #fff; padding: 0.3in; }
+            button { display: none; }
+            .plan { border: 2px solid #000; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>One-Page Trading Plan</h1>
+    <p class="subtitle">From <em>The Small Account Forex Income Blueprint</em> by Stephen Troxel · Chapter 16 / Appendix E</p>
+
+    <button onclick="window.print()">🖨️ Print This Page</button>
+
+    <div class="plan">
+        <div class="plan-section">
+            <h2>1 · My Trading Identity</h2>
+            <p>I am a daily-chart swing trader. I trade ___ pairs. I hold trades for ___ to ___ days.</p>
+            <p>My account size: $__________ &nbsp; My monthly income goal: ____% ($__________)</p>
+        </div>
+
+        <div class="plan-section">
+            <h2>2 · Risk Management Rules</h2>
+            <p>Maximum risk per trade: ____% ($__________)</p>
+            <p>Maximum open risk at any time: ____% ($__________)</p>
+            <p>Maximum daily loss: ____% → Stop trading for the day</p>
+            <p>Maximum weekly loss: ____% → Stop trading for the week</p>
+            <p>Maximum drawdown: ____% → Stop trading entirely and reassess</p>
+            <p>Maximum simultaneous positions: _____</p>
+        </div>
+
+        <div class="plan-section">
+            <h2>3 · My Strategies</h2>
+            <p>Primary: _________________________________________________</p>
+            <p>Secondary: _______________________________________________</p>
+            <p>(Only trade strategies you've tested for 100+ trades)</p>
+        </div>
+
+        <div class="plan-section">
+            <h2>4 · Entry Criteria (Must Check All)</h2>
+            <p>☐ Setup is A or A+ quality</p>
+            <p>☐ Trend filter confirms (daily chart)</p>
+            <p>☐ Entry trigger present (candle pattern, breakout, etc.)</p>
+            <p>☐ Stop loss is defined and placed</p>
+            <p>☐ R:R is at least 2:1</p>
+            <p>☐ Position size is calculated at 1% risk</p>
+            <p>☐ No Tier 1 news within 24 hours</p>
+        </div>
+
+        <div class="plan-section">
+            <h2>5 · Exit Rules</h2>
+            <p>Take profit: At ____R or at next S/R level</p>
+            <p>Stop loss: At predetermined level — never moved against position</p>
+            <p>Time stop: Close after ___ days if neither target nor stop hit</p>
+            <p>Partial exit: _____% at ____R, _____% at ____R</p>
+        </div>
+
+        <div class="plan-section">
+            <h2>6 · My Rules (Non-Negotiable)</h2>
+            <p>I will NEVER risk more than ____% on a single trade.</p>
+            <p>I will NEVER enter a trade without a stop loss.</p>
+            <p>I will NEVER move my stop loss away from the entry.</p>
+            <p>I will NEVER take a trade within 4 hours of a loss.</p>
+            <p>I will NEVER hold through a Tier 1 news event.</p>
+            <p>I will NEVER average down on a losing position.</p>
+            <p>I will journal EVERY trade.</p>
+        </div>
+
+        <div class="plan-section">
+            <h2>7 · Daily Routine</h2>
+            <p>Before opening charts: Review trading plan (this page) ✓</p>
+            <p>Scan: Check daily charts of my ___ pairs for setups ✓</p>
+            <p>Calendar: Check economic calendar for Tier 1 events ✓</p>
+            <p>After trades: Log every trade in journal ✓</p>
+            <p>Weekly: Review all trades and update monthly stats ✓</p>
+        </div>
+
+        <div class="signature">
+            <div>Signed: ____________________<br>Date: ___________</div>
+            <div>Witnessed by: ____________________<br>Date: ___________</div>
+        </div>
+    </div>
+
+    <p style="text-align:center; color:#656d76; margin-top:1rem; font-size:0.85rem;">
+        © 2026 Stephen Troxel · <em>The Small Account Forex Income Blueprint</em>
+    </p>
+</div>
+</body>
+</html>
